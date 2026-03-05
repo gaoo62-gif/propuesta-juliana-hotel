@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Servicios Jurídicos - Marín Ortega Consultores Jurídicos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2a3f6a;
+            --gold: #c9a84c;
+            --gold-light: #e0c97a;
+            --cream: #faf8f2;
+            --gray: #6b7280;
+            --light-gray: #f1f3f5;
+            --text: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 50px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo-section h1 {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #ffffff;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .logo-section h1 span {
+            display: block;
+            font-weight: 300;
+            font-size: 26px;
+            letter-spacing: 10px;
+            margin-top: -2px;
+        }
+
+        .logo-section .tagline {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 9px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .header-info {
+            text-align: right;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .header-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .meta-section {
+            padding: 40px 0 10px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .addressee {
+            margin-top: 25px;
+        }
+
+        .addressee p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .addressee .name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .subject {
+            margin: 30px 0;
+            padding: 18px 25px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .subject p {
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .subject strong {
+            font-weight: 700;
+        }
+
+        .greeting {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .intro {
+            font-size: 14px;
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-number {
+            background: var(--navy);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-body {
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .section-body p {
+            margin-bottom: 14px;
+        }
+
+        .subsection {
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold-light);
+        }
+
+        .subsection-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 10px;
+            padding: 30px 35px;
+            margin: 30px 0;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .highlight-box .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box .amount {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box .amount-note {
+            font-size: 13px;
+            margin-top: 6px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .highlight-box-secondary {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 24px 30px;
+            margin: 20px 0;
+            border: 1px solid var(--gold-light);
+        }
+
+        .highlight-box-secondary .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--navy);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box-secondary .amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 1px;
+        }
+
+        .highlight-box-secondary .amount-note {
+            font-size: 13px;
+            margin-top: 6px;
+            color: var(--gray);
+        }
+
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .team-table thead th {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .team-table thead th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        .team-table thead th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        .team-table tbody td {
+            padding: 12px 20px;
+            font-size: 13px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .team-table tbody tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .team-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 6px;
+        }
+
+        .team-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 6px 0;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 35px 0;
+        }
+
+        .signature-section {
+            margin: 40px 0 30px;
+        }
+
+        .signature-block {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        .signer {
+            text-align: center;
+            flex: 1;
+        }
+
+        .signer .line {
+            border-top: 1px solid var(--navy);
+            width: 200px;
+            margin: 0 auto 8px;
+        }
+
+        .signer .signer-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .signer .signer-role {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .footer {
+            background: var(--navy);
+            padding: 20px 60px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px 25px;
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 15px;
+            }
+            .header-info {
+                text-align: center;
+                font-size: 11px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .section-title {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+            .highlight-box {
+                padding: 20px 22px;
+            }
+            .highlight-box .amount {
+                font-size: 26px;
+            }
+            .signature-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .footer {
+                padding: 15px 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            .team-table thead th,
+            .team-table tbody td {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            .subject {
+                padding: 14px 18px;
+            }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .header { break-after: avoid; }
+            .section { break-inside: avoid; }
+            .highlight-box { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <svg width="260" height="80" viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+                    <text x="130" y="30" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', 'Georgia', serif" font-size="34" font-weight="400" fill="#ffffff" letter-spacing="8">MARÍN</text>
+                    <text x="130" y="58" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', 'Georgia', serif" font-size="34" font-weight="400" fill="#ffffff" letter-spacing="8">ORTEGA</text>
+                    <text x="130" y="75" text-anchor="middle" font-family="'Montserrat', 'Futura', sans-serif" font-size="9" font-weight="400" fill="#ffffff" letter-spacing="5">CONSULTORES JURÍDICOS</text>
+                </svg>
+            </div>
+            <div class="header-info">
+                Calle 98 #22-64, Oficina 512<br>
+                Bogotá D.C., Colombia<br>
+                <a href="https://marinortega.com">marinortega.com</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="meta-section">
+            <p class="date">Bogotá D.C., 5 de marzo de 2026</p>
+
+            <div class="addressee">
+                <p>Señora</p>
+                <p class="name">Alexa Juliana Pastrana Ballesteros</p>
+                <p>Ciudad.</p>
+            </div>
+        </div>
+
+        <div class="subject">
+            <p><strong>Asunto:</strong> Propuesta de servicios jurídicos profesionales — Reclamación por perjuicios derivados de quemaduras ocasionadas durante la prestación del servicio de hospedaje en el Hotel Santa Ana Boutique, Cartago (Valle del Cauca).</p>
+        </div>
+
+        <p class="greeting">Estimada Juliana:</p>
+
+        <p class="intro">
+            Nos complace presentar la siguiente propuesta de servicios jurídicos profesionales, en atención a la consulta formulada en relación con los perjuicios sufridos por usted con ocasión de las quemaduras de segundo grado producidas por agua a temperatura excesiva proveniente del sistema de calentamiento del Hotel Santa Ana Boutique, ubicado en el municipio de Cartago, Valle del Cauca, durante su estadía del 15 y 16 de febrero de 2026. Luego de analizar los hechos expuestos en nuestra reunión del 4 de marzo de 2026, Marín Ortega Consultores Jurídicos S.A.S. considera viable adelantar las actuaciones que a continuación se describen, con el propósito de obtener el reconocimiento y la reparación integral de los perjuicios que le fueron ocasionados.
+        </p>
+
+        <!-- I. DECLARACIONES GENERALES -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">I</div>
+                <div class="section-title">Declaraciones Generales</div>
+            </div>
+            <div class="section-body">
+                <p>Por medio de la presente propuesta confirmamos el interés y la intención de Marín Ortega Consultores Jurídicos S.A.S. (en adelante "MO" o la "Firma") en prestar sus servicios y en llevar a cabo las actividades que usted busca sean ejecutadas.</p>
+                <p>Igualmente, por medio de la presente, confirmamos que MO <em>(i)</em> no tiene conflicto de intereses con relación a los servicios que serían ejecutados y que están descritos en la presente propuesta de servicios, <em>(ii)</em> se compromete a mantener esta propuesta y su contenido bajo estricta confidencialidad, y <em>(iii)</em> cuenta con la experiencia y las capacidades para prestar los servicios solicitados.</p>
+            </div>
+        </div>
+
+        <!-- II. ALCANCE DE LOS SERVICIOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">II</div>
+                <div class="section-title">Alcance de los Servicios</div>
+            </div>
+            <div class="section-body">
+                <p>Con fundamento en los hechos narrados por usted, la Firma ha identificado que el Hotel Santa Ana Boutique, en su calidad de prestador de servicios turísticos de hospedaje, habría incumplido las obligaciones de seguridad que le imponen la Ley 300 de 1996 (Ley General de Turismo), la Ley 1480 de 2011 (Estatuto del Consumidor) y demás normas concordantes. En particular, la ausencia de advertencias sobre el riesgo asociado a la temperatura del agua, la falta de protocolos de atención ante la emergencia y el posterior desinterés del establecimiento frente a los perjuicios sufridos por usted, configuran una situación que amerita una actuación jurídica estructurada. En ese orden de ideas, los servicios que prestará la Firma comprenderán las siguientes actuaciones:</p>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.1. Presentación de derecho de petición ante el Hotel Santa Ana Boutique</p>
+                    <p>La Firma elaborará y presentará, en su nombre y representación, un derecho de petición dirigido al Hotel Santa Ana Boutique, con fundamento en el artículo 23 de la Constitución Política de Colombia, la Ley 300 de 1996 y sus decretos reglamentarios, así como en las disposiciones del Estatuto del Consumidor. Mediante esta actuación se solicitará al establecimiento hotelero toda la información relevante para la verificación del cumplimiento de sus obligaciones como prestador de servicios turísticos de hospedaje, incluyendo, sin limitarse a los siguientes: (a) copia del Registro Nacional de Turismo (RNT) vigente; (b) copia del contrato de hospedaje suscrito con ocasión de la reserva efectuada para el 15 y 16 de febrero de 2026; (c) copia de la póliza de responsabilidad civil extracontractual para terceros que debe amparar a los huéspedes; (d) copia de las políticas y protocolos de seguridad del establecimiento; (e) información sobre el sistema de calentamiento de agua, su mantenimiento y los registros de revisión técnica previos al incidente; y (f) cualquier otra documentación que la Firma considere pertinente para la estructuración de la reclamación. Esta actuación tiene el propósito adicional de enviar un mensaje claro al hotel sobre la seriedad del asunto y la intervención de profesionales del derecho, al tiempo que se agotan las etapas previas a una eventual reclamación formal.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.2. Presentación de reclamación directa por perjuicios</p>
+                    <p>Una vez se cuente con la respuesta al derecho de petición —o ante la ausencia de esta dentro del término legal— y se hayan cuantificado debidamente los perjuicios sufridos, la Firma elaborará y presentará una reclamación directa ante el Hotel Santa Ana Boutique, solicitando el reconocimiento y pago de la totalidad de los perjuicios ocasionados. Esta reclamación comprenderá, como mínimo, los siguientes conceptos: (a) <em>daño emergente</em>, correspondiente a todos los gastos en los que usted ha incurrido y habrá de incurrir con ocasión del accidente, tales como medicamentos, consultas médicas, procedimientos de urgencia, tratamientos dermatológicos, valoraciones y procedimientos de cirugía plástica, transporte y demás erogaciones directamente relacionadas; (b) <em>lucro cesante</em>, correspondiente a los ingresos que usted ha dejado de percibir con ocasión del accidente, tanto en su actividad como tatuadora como en su ejercicio profesional vinculado a plataformas de contenido y trabajo con marcas, actividades en las que su imagen constituye un activo esencial para la generación de ingresos; y (c) <em>perjuicios extrapatrimoniales</em>, en particular el daño a la vida en relación, considerando que las lesiones sufridas en zonas visibles del cuerpo afectan de manera directa su desenvolvimiento personal y profesional, así como los perjuicios morales derivados del sufrimiento, la angustia y la afectación emocional padecida. Esta reclamación directa constituye, además, un requisito de procedibilidad para el eventual ejercicio de acciones ante la Superintendencia de Industria y Comercio a través de la acción de protección al consumidor.</p>
+                </div>
+
+                <p>Es importante precisar que el alcance de la presente propuesta se limita a las dos actuaciones antes descritas. En el evento de que, agotada la reclamación directa, no se obtenga un resultado satisfactorio y resulte necesario acudir ante autoridades judiciales o administrativas —como la Superintendencia de Industria y Comercio—, dichas actuaciones serán objeto de una nueva propuesta de servicios con su correspondiente plan de trabajo y estructura de honorarios.</p>
+            </div>
+        </div>
+
+        <!-- III. EQUIPO DE TRABAJO -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">III</div>
+                <div class="section-title">Equipo de Trabajo</div>
+            </div>
+            <div class="section-body">
+                <p>El equipo de profesionales estará conformado, principalmente, por las siguientes personas, las cuales serán dirigidas y coordinadas por los socios de la Firma:</p>
+
+                <table class="team-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nicolás Marín Muñoz</td>
+                            <td>Socio</td>
+                        </tr>
+                        <tr>
+                            <td>Germán Andrés Ortega Ochoa</td>
+                            <td>Socio</td>
+                        </tr>
+                        <tr>
+                            <td>Dayana López</td>
+                            <td>Asociada</td>
+                        </tr>
+                        <tr>
+                            <td>Sofía González</td>
+                            <td>Paralegal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- IV. PROPUESTA ECONÓMICA -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">IV</div>
+                <div class="section-title">Propuesta Económica</div>
+            </div>
+            <div class="section-body">
+                <p>El valor de los honorarios de Marín Ortega Consultores Jurídicos por los servicios profesionales descritos en la presente propuesta será el siguiente:</p>
+
+                <div class="highlight-box">
+                    <div class="label">Honorarios fijos</div>
+                    <div class="amount">$2.000.000 COP</div>
+                    <div class="amount-note">Dos millones de pesos colombianos — IVA no incluido, pagaderos por adelantado con la aceptación de la presente propuesta.</div>
+                </div>
+
+                <div class="highlight-box-secondary">
+                    <div class="label">Cuota de éxito</div>
+                    <div class="amount">20% del valor recuperado</div>
+                    <div class="amount-note">Veinte por ciento (20%) del valor efectivamente recuperado como resultado de las actuaciones adelantadas. Del monto correspondiente a la cuota de éxito se descontará el valor de los honorarios fijos previamente pagados.</div>
+                </div>
+
+                <p>A modo de ejemplo ilustrativo: si como resultado de las gestiones adelantadas se obtiene una recuperación de $10.000.000 COP, la cuota de éxito correspondiente sería de $2.000.000 COP. Dado que la Cliente ya habría pagado $2.000.000 COP como honorarios fijos, dicho valor se descontaría en su totalidad de la cuota de éxito, sin que se genere un cobro adicional por este concepto. Si la recuperación fuere superior, el saldo pendiente de la cuota de éxito se cobraría al momento de hacerse efectivo el pago.</p>
+            </div>
+        </div>
+
+        <!-- V. GASTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">V</div>
+                <div class="section-title">Gastos</div>
+            </div>
+            <div class="section-body">
+                <p>Todos los gastos en que incurra MO en desarrollo de los servicios profesionales objeto de la presente propuesta, incluyendo, sin limitarse a estos, pasajes aéreos, manutención, alojamiento, transporte, gastos notariales, obtención de copias documentales y gastos procesales (cuando a ello haya lugar), serán por cuenta y cargo exclusivamente de la Cliente y serán facturados y reembolsados. Sin embargo, en los casos en que MO lo considere conveniente, bien por el monto del gasto o por cualquier otra circunstancia justificada, se podrá manejar bajo la modalidad de anticipos.</p>
+            </div>
+        </div>
+
+        <!-- VI. IMPUESTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">VI</div>
+                <div class="section-title">Impuestos</div>
+            </div>
+            <div class="section-body">
+                <p>El ofrecimiento económico de la presente propuesta comprende todos los impuestos que son de cargo exclusivo de MO. Por consiguiente, los términos económicos de esta oferta no incluyen los impuestos que por expresa disposición legal puedan corresponder a la Cliente.</p>
+                <p>Por ello, ninguno de los montos señalados en esta propuesta por concepto de honorarios profesionales incluye el impuesto sobre las ventas (IVA). En consecuencia, es necesario agregar en cada caso el monto correspondiente a este tributo a la tarifa que se encuentre vigente en el momento de expedición de las facturas, que en la actualidad es de diecinueve por ciento (19%).</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="intro">
+            Tendremos el mayor gusto en aclarar cualquier duda que se pueda presentar o en contestar cualquier pregunta que pueda surgir en relación con la presente oferta. Agradecemos su consideración y esperamos trabajar con usted muy pronto.
+        </p>
+
+        <p class="greeting">Muy atentamente,</p>
+        <p class="greeting" style="margin-top: 8px; font-weight: 700; color: var(--navy);">Marín Ortega Consultores Jurídicos S.A.S.</p>
+
+        <div class="signature-section">
+            <div class="signature-block">
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Nicolás Marín Muñoz</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Germán Andrés Ortega Ochoa</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <span>Calle 98 #22-64, Oficina 512 — Bogotá D.C.</span>
+            <a href="https://marinortega.com">marinortega.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
